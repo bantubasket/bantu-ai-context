@@ -41,6 +41,8 @@ Load relevant files from `memory-bank/` based on the task:
 - `progress.md` for work already done, work in flight on open
   branches, and known open items. Check it before starting
   a feature, in case it already exists on another branch.
+- `tickets/{ticket-number}.md` for the agreed scope of a
+  specific ticket. See Tickets below.
 
 Also available: `ARCHITECTURE.md` and
 `DATABASE_SCHEMA_ENTITIES.md` at the workspace root. Treat
@@ -112,6 +114,40 @@ rules and existing examples.
 
 Do not bypass approval requirements.
 
+## Tickets
+
+Every task Claude does must be tied to a ticket. No ticket,
+no branch, no commit.
+
+- Team initials for branch naming:
+  - Deo Ndzondo — `dn`
+  - Brandon Nyakura — `bn`
+  - Joshua Koao — `jk`
+  - Rhema Makamba — `rm`
+- Use the initials of whoever is actually committing in this
+  session, never a default or another person's prefix. Ask
+  if it isn't already clear from context.
+- Before starting work, get the ticket number, title and
+  enough detail to scope the change. Ask the user for it if
+  not given. Acceptable sources:
+  - a Jira link, if the right MCP/connector is configured
+    for this session — read the ticket through it;
+  - the ticket details pasted directly into the
+    conversation.
+  Do not invent ticket numbers or titles, and do not start
+  implementation on a vague request without one.
+- Record each ticket's scope in
+  `memory-bank/tickets/{ticket-number}.md`. Check this file
+  before starting work tied to that ticket number and treat
+  it as the agreed scope.
+- Do not duplicate a ticket. If
+  `memory-bank/tickets/{ticket-number}.md` already exists,
+  update it in place (append new context, note scope
+  changes) rather than creating a second file or
+  re-describing it elsewhere.
+- Ask before creating a missing ticket file or changing
+  agreed scope.
+
 ## Git and change workflow
 
 - Confirm the agreed scope with the user before coding.
@@ -123,9 +159,10 @@ Do not bypass approval requirements.
 - Reuse an existing branch when available.
 - Ask before proceeding if there are uncommitted changes.
   Several repos already carry uncommitted work.
-- Branch naming: `<initials>/{short-description}`, for
-  example `jk/store-ratings`. Initials identify the author;
-  do not use another person's prefix.
+- Branch naming:
+  `<initials>/{fix|feat|chore}/{ticket-number}-{ticket-title}`,
+  for example `bn/feat/123-store-ratings`. See Tickets above
+  for initials and ticket requirements.
 - Never commit directly to `main`, `master`, `dev` or
   `hostinger` unless explicitly instructed.
 - Before starting a feature, check `memory-bank/progress.md` and
