@@ -1,0 +1,12 @@
+# Ignore everything by default
+/*
+
+# Re-include root-level markdown files
+!/*.md
+
+# Re-include the memory-bank directory and its contents
+!/memory-bank/
+!/memory-bank/**
+
+# Keep this file tracked
+!.gitignore
